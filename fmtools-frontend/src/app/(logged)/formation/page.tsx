@@ -10,6 +10,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import styles from "./formation.module.css";
 import ModalCreateFormation from "./modal-create-formation";
@@ -22,14 +23,21 @@ const formationApiPath =
   process.env.NEXT_PUBLIC_BACKEND_API_FORMATION_PATH!;
 
 export default async function FormationPage() {
+  const ck = await cookies();
   const tacticalStylesRes = await fetch(`${tacticalStyleApiPath}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
 
   const tacticalStylesJsonRes = await tacticalStylesRes.json();
 
   const formationRes = await fetch(`${formationApiPath}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
 
   const formationJsonRes = await formationRes.json();

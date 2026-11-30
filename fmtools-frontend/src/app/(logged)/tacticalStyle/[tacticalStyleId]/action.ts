@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 const formationApiPath =
@@ -44,6 +45,8 @@ export async function createFormation(data: FormData) {
       };
     });
 
+  const ck = await cookies();
+
   const res = await fetch(`${formationApiPath}`, {
     method: "POST",
     body: JSON.stringify({
@@ -53,6 +56,7 @@ export async function createFormation(data: FormData) {
     }),
     headers: {
       "Content-Type": "application/json",
+      Cookie: ck.toString(),
     },
     credentials: "include",
   });

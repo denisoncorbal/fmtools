@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 const textPlayerApiPath =
@@ -10,6 +11,7 @@ const htmlPlayerApiPath =
   process.env.NEXT_PUBLIC_BACKEND_API_HTML_PLAYER_PATH!;
 
 export async function createPlayer(data: FormData) {
+  const ck = await cookies();
   const textFile = data.get("textFile") as File;
   if (
     textFile &&
@@ -25,6 +27,9 @@ export async function createPlayer(data: FormData) {
       method: "POST",
       body: uploadForm,
       credentials: "include",
+      headers: {
+        Cookie: ck.toString(),
+      },
     });
     if (res.status == 200) {
       redirect(`/squad/${data.get("squadId")}`);
@@ -45,6 +50,9 @@ export async function createPlayer(data: FormData) {
         method: "POST",
         body: uploadForm,
         credentials: "include",
+        headers: {
+          Cookie: ck.toString(),
+        },
       });
 
       if (res.status == 200) {

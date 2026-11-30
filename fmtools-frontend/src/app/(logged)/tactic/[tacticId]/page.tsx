@@ -9,6 +9,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import ModalCreateTacticalStyle from "./modal-create-tactical-style";
 import styles from "./specific-tactic.module.css";
@@ -22,11 +23,15 @@ export default async function SpecificTactic({
 }: {
   params: Promise<{ tacticId: string }>;
 }) {
+  const ck = await cookies();
   const { tacticId } = await params;
   const resTacticalStyles = await fetch(
     `${tacticalStyleApiPath}?tacticId=${tacticId}`,
     {
       credentials: "include",
+      headers: {
+        Cookie: ck.toString(),
+      },
     },
   );
   const jsonResTacticalStyles = await resTacticalStyles.json();

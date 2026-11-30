@@ -10,6 +10,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import ModalCreateSquad from "./modal-create-squad";
 import styles from "./squad.module.css";
@@ -22,12 +23,19 @@ const squadApiPath =
   process.env.NEXT_PUBLIC_BACKEND_API_SQUAD_PATH!;
 
 export default async function SquadPage() {
+  const ck = await cookies();
   const teamRes = await fetch(`${teamApiPath}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
   const teamJsonRes = await teamRes.json();
   const squadRes = await fetch(`${squadApiPath}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
   const squadJsonRes = await squadRes.json();
   return (

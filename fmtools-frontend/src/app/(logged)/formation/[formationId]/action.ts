@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 const bestFormationApiPath =
@@ -7,6 +8,7 @@ const bestFormationApiPath =
   process.env.NEXT_PUBLIC_BACKEND_API_BEST_FORMATION_PATH!;
 
 export default async function calculatePositions(data: FormData) {
+  const ck = await cookies();
   const tacticalPositions = data
     .get("tacticalPositions")
     ?.toString()
@@ -20,6 +22,7 @@ export default async function calculatePositions(data: FormData) {
     }),
     headers: {
       "Content-Type": "application/json",
+      Cookie: ck.toString(),
     },
     credentials: "include",
   });
