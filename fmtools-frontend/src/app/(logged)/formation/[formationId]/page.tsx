@@ -1,20 +1,27 @@
 import { Box, Paper, Typography } from "@mui/material";
+import { cookies } from "next/headers";
 import ModalCalculatePosition from "./modal-calculate-position";
 import styles from "./specific-formation.module.css";
 
 const playerApiPath =
-  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! + process.env.NEXT_PUBLIC_BACKEND_API_PLAYER_PATH!;
+  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
+  process.env.NEXT_PUBLIC_BACKEND_API_PLAYER_PATH!;
 const tacticalPositionApiPath =
   process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
   process.env.NEXT_PUBLIC_BACKEND_API_TACTICAL_POSITION_PATH!;
 const squadApiPath =
-  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! + process.env.NEXT_PUBLIC_BACKEND_API_SQUAD_PATH!;
+  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
+  process.env.NEXT_PUBLIC_BACKEND_API_SQUAD_PATH!;
 
 async function getPlayer(
   playerId: string,
 ): Promise<{ id: string; name: string; attributes: object }> {
+  const ck = await cookies();
   const resPlayer = await fetch(`${playerApiPath}/${playerId}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
 
   return await resPlayer.json();
@@ -26,10 +33,14 @@ export default async function SpecificFormation({
   params: Promise<{ formationId: string }>;
 }) {
   const { formationId } = await params;
+  const ck = await cookies();
   const resTacticalPositions = await fetch(
     `${tacticalPositionApiPath}?formationId=${formationId}`,
     {
       credentials: "include",
+      headers: {
+        Cookie: ck.toString(),
+      },
     },
   );
 
@@ -37,6 +48,9 @@ export default async function SpecificFormation({
 
   const resSquads = await fetch(`${squadApiPath}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
 
   const jsonResSquads = await resSquads.json();

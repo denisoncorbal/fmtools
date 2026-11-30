@@ -1,14 +1,17 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 const tacticalStyleApiPath =
   process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
   process.env.NEXT_PUBLIC_BACKEND_API_TACTICAL_STYLE_PATH!;
 const squadApiPath =
-  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! + process.env.NEXT_PUBLIC_BACKEND_API_SQUAD_PATH!;
+  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
+  process.env.NEXT_PUBLIC_BACKEND_API_SQUAD_PATH!;
 
 export async function createTacticalStyle(data: FormData) {
+  const ck = await cookies();
   const res = await fetch(`${tacticalStyleApiPath}`, {
     method: "POST",
     body: JSON.stringify({
@@ -17,6 +20,7 @@ export async function createTacticalStyle(data: FormData) {
     }),
     headers: {
       "Content-Type": "application/json",
+      Cookie: ck.toString(),
     },
     credentials: "include",
   });
@@ -26,6 +30,7 @@ export async function createTacticalStyle(data: FormData) {
 }
 
 export async function createSquad(data: FormData) {
+  const ck = await cookies();
   const res = await fetch(`${squadApiPath}`, {
     method: "POST",
     body: JSON.stringify({
@@ -34,6 +39,7 @@ export async function createSquad(data: FormData) {
     }),
     headers: {
       "Content-Type": "application/json",
+      Cookie: ck.toString(),
     },
     credentials: "include",
   });

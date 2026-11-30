@@ -9,30 +9,40 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import ModalCreateSquad from "./modal-create-squad";
 import ModalCreateTactic from "./modal-create-tactic";
 import styles from "./specific-team.module.css";
 
 const squadApiPath =
-  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! + process.env.NEXT_PUBLIC_BACKEND_API_SQUAD_PATH!;
+  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
+  process.env.NEXT_PUBLIC_BACKEND_API_SQUAD_PATH!;
 const tacticApiPath =
-  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! + process.env.NEXT_PUBLIC_BACKEND_API_TACTIC_PATH!;
+  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
+  process.env.NEXT_PUBLIC_BACKEND_API_TACTIC_PATH!;
 
 export default async function SpecificTeam({
   params,
 }: {
   params: Promise<{ teamId: string }>;
 }) {
+  const ck = await cookies();
   const { teamId } = await params;
   const resSquads = await fetch(`${squadApiPath}?teamId=${teamId}`, {
     cache: "no-cache",
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
   const jsonResSquads = await resSquads.json();
   const resTactics = await fetch(`${tacticApiPath}?teamId=${teamId}`, {
     cache: "no-cache",
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
   const jsonResTactics = await resTactics.json();
   return (

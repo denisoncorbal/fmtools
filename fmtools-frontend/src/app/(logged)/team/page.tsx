@@ -10,6 +10,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import ModalCreateTeam from "./modal-create-team";
 import styles from "./team.module.css";
@@ -19,9 +20,13 @@ const teamApiPath =
   process.env.NEXT_PUBLIC_BACKEND_API_TEAM_PATH!;
 
 export default async function TeamPage() {
+  const ck = await cookies();
   const res = await fetch(`${teamApiPath}`, {
     cache: "no-cache",
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
 
   console.log(res);

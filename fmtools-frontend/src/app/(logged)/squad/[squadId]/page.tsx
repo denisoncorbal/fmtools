@@ -7,20 +7,26 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
+import { cookies } from "next/headers";
 import ModalCreatePlayer from "./modal-create-player";
 import styles from "./specific-team.module.css";
 
 const playerApiPath =
-  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! + process.env.NEXT_PUBLIC_BACKEND_API_PLAYER_PATH!;
+  process.env.NEXT_PUBLIC_BACKEND_COMPLETE_BASE_URL! +
+  process.env.NEXT_PUBLIC_BACKEND_API_PLAYER_PATH!;
 
 export default async function SpecificSquad({
   params,
 }: {
   params: Promise<{ squadId: string }>;
 }) {
+  const ck = await cookies();
   const { squadId } = await params;
   const resPlayers = await fetch(`${playerApiPath}?squadId=${squadId}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
   const jsonResPlayers = await resPlayers.json();
 

@@ -10,6 +10,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import ModalCreateTacticalStyle from "./modal-create-tactical-style";
 import styles from "./tactical-style.module.css";
@@ -22,12 +23,19 @@ const tacticApiPath =
   process.env.NEXT_PUBLIC_BACKEND_API_TACTIC_PATH!;
 
 export default async function TacticalStylePage() {
+  const ck = await cookies();
   const tacticalStyleRes = await fetch(`${tacticalStyleApiPath}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
   const tacticalStyleJsonRes = await tacticalStyleRes.json();
   const tacticRes = await fetch(`${tacticApiPath}`, {
     credentials: "include",
+    headers: {
+      Cookie: ck.toString(),
+    },
   });
   const tacticJsonRes = await tacticRes.json();
 

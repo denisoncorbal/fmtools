@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 const tactialStyleApiPath =
@@ -7,6 +8,7 @@ const tactialStyleApiPath =
   process.env.NEXT_PUBLIC_BACKEND_API_TACTICAL_STYLE_PATH!;
 
 export default async function createTacticalStyle(data: FormData) {
+  const ck = await cookies();
   const res = await fetch(`${tactialStyleApiPath}`, {
     method: "POST",
     body: JSON.stringify({
@@ -15,6 +17,7 @@ export default async function createTacticalStyle(data: FormData) {
     }),
     headers: {
       "Content-Type": "application/json",
+      Cookie: ck.toString(),
     },
     credentials: "include",
   });
